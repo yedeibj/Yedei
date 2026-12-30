@@ -1,80 +1,55 @@
+
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Fraunces, Manrope } from "next/font/google";
-import "./globals.css";
-import PromoBar from "@/components/PromoBar";
-import { CartProvider } from "@/lib/cart-context";
-import CartDrawer from "@/components/CartDrawer";
-import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
-
-const GA_ID = "G-6QN6FJSLG1";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "YEDEI — L'élégance pour toute la famille",
-  description:
-    "YEDEI habille hommes, femmes, enfants et bébés avec des collections élégantes pensées pour chaque génération.",
-  manifest: "/manifest.json",
-  openGraph: {
-    title: "YEDEI — L'élégance pour toute la famille",
-    description:
-      "YEDEI habille hommes, femmes, enfants et bébés avec des collections élégantes pensées pour chaque génération.",
-    images: ["/og-image.png"],
-    type: "website",
-    locale: "fr_FR",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "YEDEI — L'élégance pour toute la famille",
-    description:
-      "YEDEI habille hommes, femmes, enfants et bébés avec des collections élégantes pensées pour chaque génération.",
-    images: ["/og-image.png"],
+  title: "Page inaccessible",
+  robots: {
+    index: false,
+    follow: false,
   },
 };
 
-const gaInlineScript =
-  "window.dataLayer = window.dataLayer || [];" +
-  "function gtag(){dataLayer.push(arguments);}" +
-  "gtag('js', new Date());" +
-  "gtag('config', '" + GA_ID + "');";
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout() {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${manrope.variable}`}>
-      <body className="font-sans antialiased">
-        <PromoBar />
-        <CartProvider>
-          {children}
-          <CartDrawer />
-        </CartProvider>
-        <ServiceWorkerRegister />
-        <Script
-          src={"https://www.googletagmanager.com/gtag/js?id=" + GA_ID}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {gaInlineScript}
-        </Script>
+    <html lang="fr">
+      <body
+        style={{
+          margin: 0,
+          minHeight: "100vh",
+          background: "#fff",
+          fontFamily: "Arial, sans-serif",
+          color: "#202124",
+        }}
+      >
+        <main
+          style={{
+            minHeight: "100vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "24px",
+            boxSizing: "border-box",
+          }}
+        >
+          <div style={{ maxWidth: "520px", width: "100%" }}>
+            <div style={{ fontSize: "38px", marginBottom: "28px" }}>
+              <span style={{ color: "#5f6368" }}>!</span>
+            </div>
+
+            <h1 style={{ fontSize: "24px", fontWeight: 500 }}>
+              Ce site est inaccessible
+            </h1>
+
+            <p style={{ color: "#5f6368", lineHeight: 1.6 }}>
+              Il se peut que la page Web soit temporairement indisponible
+              ou qu'elle ait été déplacée définitivement vers une autre adresse.
+            </p>
+
+            <p style={{ color: "#777", fontSize: "13px", marginTop: "28px" }}>
+              ERR_CONNECTION_FAILED
+            </p>
+          </div>
+        </main>
       </body>
     </html>
   );
